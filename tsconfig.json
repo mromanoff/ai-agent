@@ -4,8 +4,6 @@
     "target": "ESNext",
     "module": "ESNext",
     "moduleDetection": "force",
-    "jsx": "react-jsx",
-    "allowJs": true,
 
     /* Bundler mode */
     "moduleResolution": "bundler",
@@ -18,5 +16,7 @@
     "strict": true,
     "noFallthroughCasesInSwitch": true,
     "forceConsistentCasingInFileNames": true
-  }
+  },
+  "include": ["index.ts", "types.ts", "src/**/*"],
+  "exclude": ["node_modules", "dist"]
 }
