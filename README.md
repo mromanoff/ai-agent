@@ -4,12 +4,12 @@ A minimal tool-calling AI agent built without an agent framework: an LLM loop, p
 
 > **Credit:** built while working through the Frontend Masters course *Build an AI Agent from Scratch*. The overall structure and the example tools follow the course; the hardening described below is my own addition.
 
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6) ![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991) ![Zod](https://img.shields.io/badge/Zod-schemas-3068b7)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6) ![OpenAI](https://img.shields.io/badge/OpenAI-gpt--6--luna-412991) ![Zod](https://img.shields.io/badge/Zod-schemas-3068b7)
 
 ## How it works
 
 ```
-user message ─▶ memory (lowdb) ─▶ LLM (gpt-4o-mini + tool schemas)
+user message ─▶ memory (lowdb) ─▶ LLM (gpt-6-luna + tool schemas)
                      ▲                         │
                      │            ┌────────────┴────────────┐
                      │       text answer               tool call
@@ -26,7 +26,7 @@ user message ─▶ memory (lowdb) ─▶ LLM (gpt-4o-mini + tool schemas)
 
 | Tool | What it does |
 |---|---|
-| `generate_image` | Creates an image from a prompt with DALL·E 3 |
+| `generate_image` | Creates an image from a prompt with `gpt-image-2.6-flare` and saves it to `images/` |
 | `reddit` | Fetches the latest posts from r/aww |
 | `dad_joke` | Fetches a random dad joke |
 
@@ -50,6 +50,8 @@ npm start -- "show me the latest post on reddit"
 ```
 
 Conversation history is kept in `db.json`; delete its contents to start fresh.
+
+OpenAI may ask you to verify your organization before you can use its GPT Image models.
 
 ## Test it
 

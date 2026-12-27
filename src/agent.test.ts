@@ -67,6 +67,18 @@ test('stops and returns the history when the model answers in text', async () =>
   expect(create).toHaveBeenCalledTimes(1)
 })
 
+// gpt-6-luna rejects tools in Chat Completions unless reasoning is off
+test('turns reasoning off so the model can call tools', async () => {
+  create.mockResolvedValue(answer('Hello!'))
+
+  await runAgent({ userMessage: 'Hi', tools })
+
+  expect(create.mock.calls[0][0]).toMatchObject({
+    model: 'gpt-6-luna',
+    reasoning_effort: 'none',
+  })
+})
+
 test('sends the tool result back to the model', async () => {
   vi.stubGlobal('fetch', async () => Response.json({ joke: 'A joke' }))
   create
