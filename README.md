@@ -38,6 +38,7 @@ Adding a tool is a Zod schema, a description and an async function, registered i
 - **Error handling throughout**: clear messages for invalid API keys, rate limits and network failures.
 - **Tool failures don't crash the agent**: an error is fed back to the model as the tool result, so it can recover or explain.
 - **System prompt** with guardrails (for example, no celebrity names in image prompts) and today's date as context.
+- **Tests** for the agent loop, tool runner and tools, using Vitest and a mocked OpenAI client.
 
 ## Run it
 
@@ -49,6 +50,15 @@ npm start -- "show me the latest post on reddit"
 ```
 
 Conversation history is kept in `db.json`; delete its contents to start fresh.
+
+## Test it
+
+```bash
+npm test
+npm run typecheck
+```
+
+The tests make no network calls and need no API key.
 
 ## Project structure
 

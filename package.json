@@ -4,10 +4,12 @@
   "type": "module",
   "scripts": {
     "start": "npx tsx index.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "typescript": "^5.0.0"
