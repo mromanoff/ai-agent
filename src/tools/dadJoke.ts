@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import type { ToolFn } from '../../types.ts'
-import fetch from 'node-fetch';
 
 export const dadJokeToolDefenition = {
   name: 'dad_joke',
