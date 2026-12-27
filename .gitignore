@@ -175,4 +175,7 @@ dist
 .DS_Store
 .env
 
-db.json 
+db.json
+
+# Images made by the generate_image tool
+images/

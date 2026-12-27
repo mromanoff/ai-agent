@@ -1,3 +1,5 @@
+import { mkdir, writeFile } from 'node:fs/promises'
+import { v4 as uuidv4 } from 'uuid'
 import type { ToolFn } from '../../types'
 import { z } from 'zod'
 import { openai } from '../ai'
@@ -7,7 +9,7 @@ export const generateImageToolDefinition = {
   parameters: z.object({
     prompt: z.string().describe(`prompt for the image. Be sure to consider the user's original message when making the prompt. If you are unsure, then as the user to provide more details.`)
   }),
-  description: 'generate an image based on the prompt'
+  description: 'generate an image based on the prompt, save it as a PNG and return the file path'
 }
 
 type Args = z.infer<typeof generateImageToolDefinition.parameters>
@@ -22,17 +24,23 @@ export const generateImage: ToolFn<Args, string> = async({
     }
 
     const response = await openai.images.generate({
-      model: 'dall-e-3',
+      model: 'gpt-image-2.6-flare',
       prompt: toolArgs.prompt,
       n: 1,
       size: '1024x1024',
     })
 
-    if (!response.data || response.data.length === 0 || !response.data[0].url) {
-      throw new Error('OpenAI did not return an image URL')
+    // GPT Image models return the image itself, not a URL
+    const image = response.data?.[0]?.b64_json
+    if (!image) {
+      throw new Error('OpenAI did not return an image')
     }
 
-    return response.data[0].url
+    const path = `images/${uuidv4()}.png`
+    await mkdir('images', { recursive: true })
+    await writeFile(path, Buffer.from(image, 'base64'))
+
+    return path
   } catch (error) {
     if (error instanceof Error) {
       if (error.message.includes('safety')) {

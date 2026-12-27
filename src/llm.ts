@@ -8,7 +8,10 @@ export const runLLM = async ({ messages, tools }: { messages: AIMessage[], tools
     const formattedTools = tools.map(zodFunction)
 
     const response = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
+      model: 'gpt-6-luna',
+      // This model only accepts tools in Chat Completions with reasoning off.
+      // @ts-expect-error openai v4's types predate this option, but it is sent as is
+      reasoning_effort: 'none',
       temperature: 0.1,
       messages: [{ role: 'system', content: systemPrompt }, ...messages],
       tools: formattedTools,
